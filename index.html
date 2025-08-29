@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Learning - Lesson 6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .fruit-emoji {
+            font-size: 2em;
+            margin: 0 10px;
+        }
+
+        .section {
+            background: white;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .generalities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .competencies {
+            list-style: none;
+            padding: 0;
+        }
+
+        .competencies li {
+            background: #f8f9ff;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            font-size: 1.1em;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .overview-item {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .vocabulary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .fruit-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fruit-image {
+            width: 100px;
+            height: 100px;
+            font-size: 4em;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 50%;
+        }
+
+        .fruit-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 15px 0;
+        }
+
+        .fruit-description {
+            font-size: 1em;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .phrases-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .phrase-card {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .phrase-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .phrase-meaning {
+            font-size: 1em;
+            color: #555;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .phrase-example {
+            font-size: 1em;
+            color: #333;
+            background: rgba(255,255,255,0.7);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .section-content {
+                padding: 20px;
+            }
+            
+            .vocabulary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🍎 FRUIT LESSON 6 🍊</h1>
+            <p>Learning English with Delicious Fruits!</p>
+            <div>
+                <span class="fruit-emoji">🍓</span>
+                <span class="fruit-emoji">🥭</span>
+                <span class="fruit-emoji">🍇</span>
+                <span class="fruit-emoji">🍑</span>
+                <span class="fruit-emoji">🥝</span>
+            </div>
+        </div>
+
+        <!-- Generalities Section -->
+        <div class="section">
+            <div class="section-header">📚 Generalities</div>
+            <div class="section-content">
+                <div class="generalities">
+                    <div class="info-card">
+                        <h3>🏫 University</h3>
+                        <p>Universidad de Oriente</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🎓 Faculty</h3>
+                        <p>Faculty of Art and Science</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📖 Subject</h3>
+                        <p>Intensive English</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>👨‍🏫 Coach</h3>
+                        <p>Karold Arias</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Competencies Section -->
+        <div class="section">
+            <div class="section-header">🎯 Learning Competencies</div>
+            <div class="section-content">
+                <ul class="competencies">
+                    <li>🗣️ Using simple sentences to describe the color, size, and taste of different fruits.</li>
+                    <li>🍽️ Saying which fruits I eat and how often I eat them.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="section">
+            <div class="section-header">📋 Overview</div>
+            <div class="section-content">
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        ⏱️<br>Duration<br>100 minutes
+                    </div>
+                    <div class="overview-item">
+                        📊<br>Level<br>A1.1
+                    </div>
+                    <div class="overview-item">
+                        🎪<br>Skills<br>Pronunciation, Listening,<br>Writing, Speaking
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocabulary Section -->
+        <div class="section">
+            <div class="section-header">📝 Vocabulary</div>
+            <div class="section-content">
+                <div class="vocabulary-grid">
+                    <div class="fruit-card">
+                        <img src="./images/Plum.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Plum</div>
+                        <div class="fruit-description">
+                            A small, round fruit. It is purple or red. It tastes sweet and juicy.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Pomegranate.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Pomegranate</div>
+                        <div class="fruit-description">
+                            A large, round fruit. It is red outside with many small red seeds inside. It tastes sweet and sour.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Passionfruit.webp" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Passionfruit</div>
+                        <div class="fruit-description">
+                            A small, round fruit. It is purple or yellow. Inside it is very sweet and smells good.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Dragonfruit.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Dragonfruit</div>
+                        <div class="fruit-description">
+                            A big, pink fruit with green leaves. Inside it is white with black seeds. It tastes mild and sweet.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Lychee.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Lychee</div>
+                        <div class="fruit-description">
+                            A small, round fruit. It has pink skin outside. Inside it is white and very sweet.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Starfruit.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Starfruit</div>
+                        <div class="fruit-description">
+                            A yellow fruit shaped like a star. It is crispy and tastes sweet and sour.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Guava.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Guava</div>
+                        <div class="fruit-description">
+                            A small, green or yellow fruit. Inside it is pink or white. It tastes very sweet.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Tamarind.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Tamarind</div>
+                        <div class="fruit-description">
+                            A brown fruit that looks like a pod. Inside it is brown and sticky. It tastes sour and sweet.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="./images/Jackfruit.jpg" alt=" " style="width: 50%; height: auto;">
+                        <div class="fruit-name">Jackfruit</div>
+                        <div class="fruit-description">
+                            A very big, yellow fruit. It has a strong smell. Inside it is yellow and tastes very sweet.
+                        </div>
+                    </div>
+                    <div class="fruit-card">
+                        <img src="/images/Raspberry.jpg" alt=" " style="width: 100%; height: auto;">
+                        <div class="fruit-name">Raspberry</div>
+                        <div class="fruit-description">
+                            A small, red fruit with many tiny parts. It is soft and tastes sweet and sour.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Functional Language Section -->
+        <div class="section">
+            <div class="section-header">💬 Functional Language</div>
+            <div class="section-content">
+                <div class="phrases-grid">
+                    <div class="phrase-card">
+                        <div class="phrase-title">"I'm all about (fruit)."</div>
+                        <div class="phrase-meaning">Meaning: I really like this fruit.</div>
+                        <div class="phrase-example">Example: I'm all about mangoes.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"It's a peach!"</div>
+                        <div class="phrase-meaning">Meaning: Something is very good or perfect.</div>
+                        <div class="phrase-example">Example: This apple pie is a peach!</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"What's in season right now?"</div>
+                        <div class="phrase-meaning">Meaning: Asking which fruits are available or fresh.</div>
+                        <div class="phrase-example">Example: What's in season right now? Oranges are.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"(Fruit) is my go-to snack."</div>
+                        <div class="phrase-meaning">Meaning: This is my usual or favorite fruit to eat.</div>
+                        <div class="phrase-example">Example: Banana is my go-to snack.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"I'm not a big fan of (fruit)."</div>
+                        <div class="phrase-meaning">Meaning: I don't like this fruit very much.</div>
+                        <div class="phrase-example">Example: I'm not a big fan of papayas.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"I'm crazy about (fruit)."</div>
+                        <div class="phrase-meaning">Meaning: I like this fruit a lot.</div>
+                        <div class="phrase-example">Example: I'm crazy about strawberries.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"(Fruit) is way sweeter than (fruit)."</div>
+                        <div class="phrase-meaning">Meaning: Comparing taste.</div>
+                        <div class="phrase-example">Example: Mango is way sweeter than grapefruit.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"It's too ripe for me."</div>
+                        <div class="phrase-meaning">Meaning: The fruit is too soft/old.</div>
+                        <div class="phrase-example">Example: This banana is too ripe for me.</div>
+                    </div>
+                    <div class="phrase-card">
+                        <div class="phrase-title">"This [fruit] hits the spot!"</div>
+                        <div class="phrase-meaning">Meaning: This fruit is exactly what I wanted.</div>
+                        <div class="phrase-example">Example: This cold watermelon hits the spot!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>🌟 Great Job Learning About Fruits! 🌟</h3>
+            <p>Keep practicing these words and phrases every day!</p>
+            <img src="./images/logo.jpg" alt=" " style="width: 100px; height: auto; margin: 10px 0;">
+            <div>
+                <span class="fruit-emoji">🍌</span>
+                <span class="fruit-emoji">🍎</span>
+                <span class="fruit-emoji">🍊</span>
+                <span class="fruit-emoji">🍇</span>
+                <span class="fruit-emoji">🥝</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
